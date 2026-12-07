@@ -1,0 +1,22 @@
+{
+  "name": "mm-session-monitering",
+  "version": "1.0.0",
+  "description": "MM Session Monitering: My Motor, Pulse and OCPI Hub reconciliation reports",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test:daily": "npx playwright test tests/mymotor-auth.setup.spec.js --headed && npx playwright test tests/pulse-cms.spec.js --headed --timeout=800000 && npx playwright test tests/mymotor-sessions.spec.js --headed --timeout=800000 && npx playwright test tests/pulse-session-api.spec.js && npx playwright test tests/mymotor-session-api.spec.js --headed && npx playwright test tests/mymotor-soc-anomaly.spec.js && npx playwright test tests/session-monitoring.spec.js --headed && npx playwright test tests/pulse-pending-sessions.spec.js --timeout=800000 && npx playwright test tests/pulse-missing-transactions.spec.js --headed --timeout=800000",
+    "test:custom": "npx playwright test tests/mymotor-auth.setup.spec.js --headed && npx playwright test tests/pulse-custom-date.spec.js --headed --timeout=800000 && npx playwright test tests/pulse-custom-session-api.spec.js --headed --timeout=800000 && npx playwright test tests/mymotor-custom-date.spec.js --timeout=800000 && npx playwright test tests/mymotor-custom-date-api.spec.js --timeout=800000 && npx playwright test tests/mymotor-custom-date-soc-anomaly.spec.js && npx playwright test tests/session-monitoring-custom-date.spec.js --timeout=800000 && npx playwright test tests/pulse-custom-pending-sessions.spec.js --timeout=800000 && npx playwright test tests/pulse-missing-transactions.spec.js --headed --timeout=800000",
+    "test:ocpi": "npx playwright test tests/ocpi-sessions.spec.js --headed --timeout=800000 && npx playwright test tests/ocpi-session-api.spec.js --timeout=800000 && npx playwright test tests/ocpi-session-monitoring.spec.js",
+    "test:ocpi:custom": "npx playwright test tests/ocpi-custom-date.spec.js --headed --timeout=800000 && npx playwright test tests/ocpi-custom-session-api.spec.js --timeout=800000 && npx playwright test tests/ocpi-custom-date-monitoring.spec.js",
+    "report": "npx playwright test tests/combined-daily-report.spec.js --reporter=list",
+    "report:custom": "npx playwright test tests/combined-daily-report-custom-date.spec.js --reporter=list"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.1",
+    "dotenv": "^17.4.2"
+  }
+}

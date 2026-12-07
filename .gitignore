@@ -1,0 +1,15 @@
+# secrets and logins
+.env
+playwright/.auth/*
+!playwright/.auth/.gitkeep
+
+# generated data and reports (contain production data)
+test-data/*
+!test-data/.gitkeep
+reports/*
+!reports/.gitkeep
+test-results/
+playwright-report/
+
+node_modules/
+.DS_Store
